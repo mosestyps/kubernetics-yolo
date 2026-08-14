@@ -1,35 +1,31 @@
-# YOLO Clothing Store - Stage 1: Local Infrastructure Automation
+# YOLO Full-Stack Application Deployment on Kubernetes (GKE)
 
-## Overview
-YOLO is a full-stack clothing store web application built using React, Node.js, Express, and MongoDB. Stage 1 automates the provisioning of this application inside an Ubuntu Virtual Machine using Vagrant, Ansible, and Docker.
+This project demonstrates the containerization and multi-tier orchestration of the **YOLO** full-stack web application using Docker, Kubernetes, and Google Kubernetes Engine (GKE).
 
-## Features
-* Display available products
-* Add new products
-* Update existing products
-* Delete products
-* Responsive user interface
+## Architecture Overview
+* **Frontend (`yolo-client`):** React application served via Nginx, exposed externally via a Kubernetes `LoadBalancer` service.
+* **Backend (`yolo-backend`):** Node.js/Express API service handling application logic and connected to the database via internal cluster networking.
+* **Database (`mongo-database`):** MongoDB deployed as a stateful application using a Kubernetes `StatefulSet` backed by PersistentVolumeClaims for reliable data persistence.
 
-## Technologies Used
-* React (Frontend)
-* Node.js & Express.js (Backend)
-* MongoDB & Mongoose (Database)
-* Vagrant (`ubuntu/jammy64` / Ubuntu 22.04 LTS) (Virtualization)
-* Ansible (Configuration Management)
-* Docker (Containerization)
+---
 
-## Architecture & Port Mapping
-* **`yolo-client`:** Frontend interface mapping host port `3000` to container port `80`.
-* **`yolo-backend`:** REST API service running on port `5000`.
-* **`app-mongo`:** MongoDB instance running on port `27017`.
+## Deployment Details
 
-## Getting Started & Deployment
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/mosestyps/yolo.git](https://github.com/mosestyps/yolo.git)
-   cd yolo
-## Author
+### 1. External Access Endpoints
+* **Frontend Application:** [http://34.30.20.244](http://34.30.20.244)
+* **Backend API Service:** [http://23.251.145.140:5000](http://23.251.145.140:5000)
 
-Moses Njenga
+### 2. Kubernetes Manifests Summary
+The complete infrastructure is defined in `k8s-manifest.yaml` utilizing:
+* **StatefulSet** for MongoDB with a `1Gi` persistent storage claim (`ReadWriteOnce`).
+* **Deployments** for both the client and backend tiers with configured replica counts.
+* **Services** (`ClusterIP` and `LoadBalancer`) to manage internal routing and external traffic exposure.
 
+---
 
+## Quick Start & Verification
+
+To verify the status of the running cluster resources:
+```bash
+kubectl get pods
+kubectl get svc
